@@ -115,3 +115,7 @@ footer a{color:var(--cream)}
 .texto p,.texto li{color:#d9ccb9;margin-bottom:.6rem}
 .texto ul{padding-left:1.2rem}
 @media (max-width:560px){.topo nav a:not(.btn){display:none}}
+.endereco{text-align:center;color:var(--muted);margin:-1.2rem 0 1.6rem}
+.endereco b{color:var(--accent)}
+.passos-tv{margin:.6rem 0 .8rem 1.3rem;color:#d9ccb9;display:grid;gap:.35rem}
+code{background:var(--surface-hi);border:1px solid var(--line);border-radius:6px;padding:.1rem .45rem;color:var(--accent);font-weight:700}
