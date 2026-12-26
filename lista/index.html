@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://qvpvdbobogfmhsuddted.supabase.co; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Minhas listas — Telão</title>
+<meta name="description" content="Cadastre a sua lista IPTV pelo celular ou computador e ela aparece sozinha no Telão da TV.">
+<link rel="icon" href="../img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Limelight&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+<script src="lista.js" defer></script>
+</head>
+<body>
+<header class="topo">
+  <a class="mini-letreiro" href="../">TELÃO</a>
+  <nav><a href="../#baixar" class="btn btn-pequeno">Baixar</a></nav>
+</header>
+
+<main class="conta">
+  <noscript><p class="msg erro">Ligue o JavaScript do navegador para usar esta página.</p></noscript>
+
+  <section id="t-carregando"><p class="suave centro">Abrindo a sua conta...</p></section>
+
+  <section id="t-email" hidden>
+    <p class="sobretitulo">Minhas listas</p>
+    <h1>Digite aqui, assista na TV</h1>
+    <p class="suave">Entre com o mesmo e-mail que você usa no Telão. A lista que você cadastrar aqui aparece sozinha no aplicativo.</p>
+    <form id="f-email" novalidate>
+      <label for="email">Seu e-mail</label>
+      <input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false">
+      <button class="btn">Receber código</button>
+    </form>
+    <p class="dica">Primeira vez? Pode usar também. Os 3 dias grátis só começam quando você entrar no aplicativo.</p>
+  </section>
+
+  <section id="t-codigo" hidden>
+    <p class="sobretitulo">Confira seu e-mail</p>
+    <h1>Digite o código</h1>
+    <p class="suave">Mandamos um código de 6 números para <b id="email-destino"></b>.</p>
+    <form id="f-codigo" novalidate>
+      <label for="codigo">Código</label>
+      <input id="codigo" class="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12">
+      <button class="btn">Entrar</button>
+    </form>
+    <p class="linha">
+      <button type="button" class="link" id="reenviar">Reenviar código</button>
+      <button type="button" class="link" id="trocar-email">Trocar e-mail</button>
+    </p>
+    <p class="dica">Não chegou? Olhe a caixa de spam ou promoções.</p>
+  </section>
+
+  <section id="t-listas" hidden>
+    <p class="sobretitulo">Minhas listas</p>
+    <h1>Em cartaz na sua conta</h1>
+    <div id="listas"></div>
+    <p id="vazio" class="suave" hidden>Nenhuma lista ainda. Adicione a primeira e ela aparece no Telão da TV, do celular e do computador.</p>
+    <button type="button" class="btn" id="nova">Adicionar lista</button>
+    <p class="conta-rodape">Você entrou como <b id="email-conta"></b>. Este navegador continua conectado.
+      <button type="button" class="link" id="sair">Sair</button></p>
+  </section>
+
+  <section id="t-form" hidden>
+    <p class="sobretitulo" id="form-sobre">Nova lista</p>
+    <h1 id="form-titulo">Adicionar lista</h1>
+    <form id="f-lista" novalidate>
+      <fieldset class="tipos">
+        <legend>Tipo da lista</legend>
+        <label><input type="radio" name="tipo" id="tipo-x" checked><span><b>Xtream</b>Servidor, usuário e senha</span></label>
+        <label><input type="radio" name="tipo" id="tipo-m"><span><b>M3U</b>Só o link da lista</span></label>
+      </fieldset>
+      <label for="url" id="rotulo-url">Servidor</label>
+      <input id="url" type="text" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+      <p class="dica" id="dica-url">Pode colar o link completo que o seu provedor mandou. O usuário e a senha são separados sozinhos.</p>
+      <div id="so-xtream">
+        <label for="usuario">Usuário</label>
+        <input id="usuario" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+        <label for="senha">Senha da lista</label>
+        <div class="com-botao">
+          <input id="senha" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false">
+          <button type="button" class="link" id="ver-senha" aria-pressed="false">Mostrar</button>
+        </div>
+      </div>
+      <label for="nome">Nome da lista (opcional)</label>
+      <input id="nome" type="text" autocomplete="off" maxlength="60">
+      <div class="acoes-form">
+        <button class="btn" id="salvar">Salvar na conta</button>
+        <button type="button" class="btn btn-contorno" id="cancelar">Cancelar</button>
+      </div>
+    </form>
+  </section>
+
+  <p id="msg" class="msg" role="status" aria-live="polite" hidden></p>
+</main>
+
+<section class="aviso">
+  <p>O Telão é só o projetor: <b>não vem com canais, filmes ou séries</b> e não vende listas. Use apenas listas que você tem direito de acessar.</p>
+</section>
+<footer>
+  <a class="btn btn-contorno" href="https://wa.me/353834392734?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Tel%C3%A3o." target="_blank" rel="noopener">💬 Suporte no WhatsApp</a>
+  <p><a href="../termos.html">Termos de uso e privacidade</a></p>
+</footer>
+</body>
+</html>
